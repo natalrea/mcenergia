@@ -1,0 +1,33 @@
+/* Estilos globales mínimos; el resto vive en el tema de MUI. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Scroll suave solo si la persona no pidió reducir el movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Que los anclajes no queden tapados por el header fijo. */
+section[id],
+main[id] {
+  scroll-margin-top: 88px;
+}
+
+/* Foco visible y consistente con la marca para teclado. */
+:focus-visible {
+  outline: 3px solid #3b7bfa;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #5828f8;
+  color: #fff;
+}
+
+img {
+  max-width: 100%;
+}

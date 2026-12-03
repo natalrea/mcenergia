@@ -1,0 +1,9 @@
+node_modules/
+client/dist/
+server/.env
+server/data/
+*.log
+.DS_Store
+
+# Local Netlify folder
+.netlify

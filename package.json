@@ -1,0 +1,17 @@
+{
+  "name": "mcenergia",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sitio web de MC Energía Mecánica Caldera",
+  "workspaces": ["client", "server"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
