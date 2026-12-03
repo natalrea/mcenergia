@@ -96,6 +96,24 @@ cuenta ni configuración del router, y el PC sigue siendo el servidor.
   delegado en Cloudflare.
 - Los logs quedan en `/tmp/opencode/mcenergia-server.log` y `/tmp/opencode/mcenergia-cloudflared.log`.
 
+### Publicar en Netlify (URL fija)
+
+El sitio también está publicado en **https://mcenergia.netlify.app** (proyecto `mcenergia`). Para subir cambios:
+
+```bash
+./scripts/desplegar-netlify.sh
+```
+
+El script compila el frontend, sube `client/dist` y la función `netlify/functions/contact.mjs`, y comprueba que la URL responda.
+Las cabeceras y la caché salen de `netlify.toml`; el sitio no necesita el servidor Express para funcionar.
+
+- La función de contacto usa las variables `SMTP_*`, `CONTACT_TO` y `MAIL_FROM` del panel de Netlify
+  (Site configuration → Environment variables). Sin SMTP responde `503` para no perder solicitudes en silencio;
+  hoy el sitio público no muestra formulario, así que solo aplica si se vuelve a activar.
+- Para usar el dominio propio hay que apuntar `emcenergia.com.mx` a Netlify (hoy responde desde otro servidor)
+  y actualizar el DNS en el registrador. El canonical y el sitemap ya usan ese dominio.
+- El PC no necesita estar encendido: Netlify sirve una copia estática del build.
+
 ## Pendientes por confirmar con el cliente
 
 - **Dirección completa** (calle, número, C.P.) — ver arriba. La ubicación ya es Xochimilco, CDMX, según la carta.
