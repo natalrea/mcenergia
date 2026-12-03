@@ -62,9 +62,9 @@ export function useTour() {
  * Fundido cruzado + zoom lento. Solo se anima opacidad/transform y se descargan 3 imágenes como máximo.
  */
 export function TourBackground({ tour }) {
-  // En móvil las fotos 16:9 se recortaban demasiado como fondo de un hero muy alto;
-  // ahí se muestran completas dentro de la tarjeta (TourMedia).
-  const desktop = useMediaQuery('(min-width:900px)', { noSsr: true });
+  // Solo en teléfonos las fotos 16:9 se recortaban demasiado como fondo de un hero muy alto;
+  // ahí se muestran completas dentro de la tarjeta (TourMedia). En tablet y escritorio va el fondo.
+  const showBackground = useMediaQuery('(min-width:600px)', { noSsr: true });
   // Mantén cargadas solo la actual, la anterior y la siguiente: el resto no pide red.
   const keep = new Set([
     tour.index,
@@ -72,7 +72,7 @@ export function TourBackground({ tour }) {
     (tour.index + 1) % TOUR.length,
   ]);
 
-  if (!desktop) return null;
+  if (!showBackground) return null;
 
   return (
     <Box aria-hidden="true" sx={{ position: 'absolute', inset: 0, overflow: 'hidden', bgcolor: brand.night }}>
@@ -122,7 +122,7 @@ export function TourBackground({ tour }) {
 }
 
 /**
- * Versión móvil del tour: la misma foto, pero contenida en su encuadre 16:9.
+ * Versión para teléfonos: la misma foto, pero contenida en su encuadre 16:9.
  * Así no se recorta al extremo como ocurría al usarla de fondo del hero.
  */
 function TourMedia({ tour }) {
@@ -186,7 +186,7 @@ const fade = keyframes`from { opacity: 0; transform: translateY(6px); } to { opa
 /** Leyenda de la parada actual + barras de progreso (clicables) + controles. */
 export function TourCard({ tour, sx }) {
   const { index, count, current, playing, wantsPlay, reduced, go } = tour;
-  const mobile = useMediaQuery('(max-width:899.95px)', { noSsr: true });
+  const mobile = useMediaQuery('(max-width:599.95px)', { noSsr: true });
 
   return (
     <Box
