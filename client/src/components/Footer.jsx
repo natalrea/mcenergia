@@ -59,8 +59,8 @@ export default function Footer({ onOpenPrivacy }) {
               component="img"
               src="/img/logo-light.webp"
               alt={site.name}
-              width={306}
-              height={194}
+              width={300}
+              height={137}
               sx={{ height: 72, width: 'auto', display: 'block' }}
             />
             <Typography sx={{ mt: 2, fontFamily: serif, fontStyle: 'italic', fontSize: '1.2rem', color: brand.ice }}>

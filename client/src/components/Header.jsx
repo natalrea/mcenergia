@@ -43,8 +43,8 @@ export default function Header() {
                 component="img"
                 src="/img/logo.webp"
                 alt={site.name}
-                width={306}
-                height={194}
+                width={300}
+                height={137}
                 sx={{ height: { xs: 50, md: 62 }, width: 'auto', display: 'block' }}
               />
             </Box>
