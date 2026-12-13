@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 import ChevronLeftRounded from '@mui/icons-material/ChevronLeftRounded';
 import ChevronRightRounded from '@mui/icons-material/ChevronRightRounded';
 import CloseRounded from '@mui/icons-material/CloseRounded';
+import { srOnly } from '../lib/a11y.js';
 import { brand, radius } from '../theme.js';
 
 export default function Lightbox({ items, index, categoryLabel, onIndex, onClose }) {
@@ -60,7 +62,7 @@ export default function Lightbox({ items, index, categoryLabel, onIndex, onClose
       onClose={onClose}
       fullWidth
       maxWidth="lg"
-      aria-label={`Foto ${index + 1} de ${items.length}: ${item.alt}`}
+      aria-labelledby="lightbox-title"
       slotProps={{
         paper: {
           sx: {
@@ -72,6 +74,9 @@ export default function Lightbox({ items, index, categoryLabel, onIndex, onClose
         },
       }}
     >
+      <DialogTitle id="lightbox-title" sx={srOnly}>
+        Foto {index + 1} de {items.length}: {item.alt}
+      </DialogTitle>
       <Box sx={{ position: 'relative', bgcolor: brand.night }}>
         <IconButton
           aria-label="Cerrar galería"

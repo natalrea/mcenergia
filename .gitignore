@@ -7,3 +7,6 @@ server/data/
 
 # Local Netlify folder
 .netlify
+
+# Paquete de entrega para el hosting
+entrega/
